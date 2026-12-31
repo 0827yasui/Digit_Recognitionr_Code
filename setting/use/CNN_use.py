@@ -58,7 +58,8 @@ class CNN_use():
     def test(self, frame):
         with torch.no_grad():
             logits = self.CNN.forward(frame)
-        return logits
+            prediction = logits.argmax(dim=1)
+        return logits, prediction
 
     def save(self):
         torch.save(

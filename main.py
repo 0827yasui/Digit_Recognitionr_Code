@@ -13,8 +13,8 @@ def main():
     print("model loaded: model/cnn.pth")
 
     frame = frame_use.tensor("test", 0)
-    logits = cnn_use.test(frame)
-    prediction = logits.argmax(dim=1).item()
+    logits, prediction = cnn_use.test(frame)
+    prediction = prediction.item()
 
     print(f"input tensor shape: {tuple(frame.shape)}")
     print(f"logits shape: {tuple(logits.shape)}")
